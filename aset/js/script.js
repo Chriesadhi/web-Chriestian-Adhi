@@ -1,0 +1,1 @@
+console.log("portofolio js sudah terhubung!");
