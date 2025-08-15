@@ -7,7 +7,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link rel="stylesheet" href="aset/css/style.css">
+    <link rel="stylesheet" href="aset/css/style.css"> 
     <link rel="icon" href="aset/img/favicon.ico" type="image/x-icon">
 </head>
 <body>
@@ -41,31 +41,49 @@ style="background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('aset/
 <section id="services" class="section">
     <div class="container">
         <h2 class="section-title">Layanan & Keahlian</h2>
-        <div class="row text-center g-4">
-            <div class="col-md-4">
+        <div class="row text-center g-4 justify-content-center">
+            <div class="col-lg-4 col-md-6">
                 <div class="card p-4">
                     <div class="card-body">
                         <i class="fas fa-microchip card-icon"></i>
                         <h4>Sistem Elektronika & Otomasi</h4>
-                        <p class="text-muted">Merancang dan mengembangkan sistem elektronika dan otomasi untuk meningkatkan efisiensi industri.</p>
+                        <p class="text-muted">Merancang sistem elektronika dan otomasi untuk meningkatkan efisiensi industri.</p>
                     </div>
                 </div>
             </div>
-            <div class="col-md-4">
+            <div class="col-lg-4 col-md-6">
                 <div class="card p-4">
                     <div class="card-body">
                         <i class="fas fa-drafting-compass card-icon"></i>
                         <h4>Desain Produk & CAD</h4>
-                        <p class="text-muted">Pengalaman dalam desain produk mekanik menggunakan software CAD untuk membuat prototipe inovatif.</p>
+                        <p class="text-muted">Desain produk mekanik menggunakan software CAD untuk membuat prototipe inovatif.</p>
                     </div>
                 </div>
             </div>
-            <div class="col-md-4">
+            <div class="col-lg-4 col-md-6">
                 <div class="card p-4">
                     <div class="card-body">
                         <i class="fas fa-chart-line card-icon"></i>
                         <h4>Analisis & Visualisasi Data</h4>
                         <p class="text-muted">Menganalisis data dari sistem IoT untuk mengambil keputusan engineering yang optimal.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="card p-4">
+                    <div class="card-body">
+                        <i class="fas fa-wifi card-icon"></i>
+                        <h4>Internet of Things (IoT)</h4>
+                        <p class="text-muted">Mengembangkan solusi berbasis IoT dengan integrasi sensor dan konektivitas cloud.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="card p-4">
+                    <div class="card-body">
+                        <i class="fas fa-tasks card-icon"></i>
+                        <h4>Manajemen Proyek</h4>
+                        <p class="text-muted">Merencanakan dan mengelola proyek teknis dari konsep hingga implementasi.</p>
                     </div>
                 </div>
             </div>
@@ -83,6 +101,12 @@ style="background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('aset/
             <div class="col-md-6">
                 <p>Halo! Saya Chriestian Adhi, seorang fresh graduate Engineer yang bersemangat dalam menciptakan solusi inovatif dan mengoptimalkan sistem. Selama masa studi, saya aktif terlibat dalam berbagai proyek yang menuntut kemampuan desain, pemrograman, dan analisis data.</p>
                 <p>Saya percaya bahwa teknologi dapat menyelesaikan masalah kompleks dan saya siap untuk berkontribusi dalam tim yang dinamis. Keahlian utama saya meliputi desain mekanik, sistem otomasi, dan analisis data.</p>
+                
+                <div class="mt-5">
+                    <h5 class="text-center mb-3">Visualisasi Keahlian</h5>
+                    <canvas id="skillsChart"></canvas>
+                </div>
+
                 <div class="mt-4">
                     <a href="#" class="btn btn-primary me-2">Unduh CV</a>
                     <a href="#contact" class="btn btn-outline-primary">Hubungi Saya</a>
@@ -135,7 +159,7 @@ style="background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('aset/
                 <p>Tertarik untuk berkolaborasi atau ingin mengetahui lebih lanjut tentang proyek saya? Jangan ragu untuk menghubungi saya melalui formulir di samping atau kontak di bawah ini.</p>
                 <ul class="contact-info">
                     <li><i class="fas fa-envelope"></i> chriesadhip@gmail.com</li>
-                    <li><i class="fas fa-phone"></i> +62 895-4221-95990</li>
+                    <li><i class="fas fa-phone"></i> +62 895-4221-5990</li>
                     <li><i class="fas fa-map-marker-alt"></i> Jakarta, Indonesia</li>
                 </ul>
             </div>
@@ -161,11 +185,126 @@ style="background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('aset/
 
 <footer class="footer">
     <div class="container">
-        <p>© 2024 Chriestian Adhi. All Rights Reserved.</p>
+        <p>© 2025 Chriestian Adhi. All Rights Reserved.</p>
     </div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    
+    /**
+     * FITUR 1: FUNGSI PERALIHAN SECTION DENGAN AUTOSCROLL
+     */
+    const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+
+    navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault(); // Mencegah perpindahan langsung
+            const targetId = this.getAttribute('href');
+            const targetSection = document.querySelector(targetId);
+
+            if (targetSection) {
+                // Melakukan scroll otomatis dengan efek smooth
+                targetSection.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+
+    /**
+     * FITUR 2: PEMILIHAN ITEM MENU ACTIVE SESUAI PILIHAN
+     */
+    const sections = document.querySelectorAll('section[id]');
+    
+    const observerOptions = {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.6 // Section dianggap aktif jika 60% areanya terlihat
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                // Hapus kelas 'active' dari semua menu
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                });
+
+                // Tambahkan kelas 'active' ke menu yang sesuai
+                const activeLink = document.querySelector(`.navbar-nav .nav-link[href="#${entry.target.id}"]`);
+                if (activeLink) {
+                    activeLink.classList.add('active');
+                }
+            }
+        });
+    }, observerOptions);
+
+    // Amati setiap section
+    sections.forEach(section => {
+        observer.observe(section);
+    });
+
+    /**
+     * FITUR 3: ELEMEN GRAFIK PADA SECTION ABOUT DENGAN CHART.JS
+     */
+    const ctx = document.getElementById('skillsChart').getContext('2d');
+    
+    // Data statis untuk grafik (DIPERBARUI DENGAN 5 KEAHLIAN)
+    const skillsData = {
+        labels: [
+            'Sistem Elektronika & Otomasi', 
+            'Desain Produk & CAD', 
+            'Analisis & Visualisasi Data', 
+            'Internet of Things (IoT)', 
+            'Manajemen Proyek'
+        ],
+        datasets: [{
+            label: 'Tingkat Keahlian',
+            data: [85, 90, 78, 80, 88],
+            backgroundColor: [
+                'rgba(54, 162, 235, 0.6)',
+                'rgba(255, 99, 132, 0.6)',
+                'rgba(75, 192, 192, 0.6)',
+                'rgba(255, 206, 86, 0.6)',
+                'rgba(153, 102, 255, 0.6)'
+            ],
+            borderColor: [
+                'rgba(54, 162, 235, 1)',
+                'rgba(255, 99, 132, 1)',
+                'rgba(75, 192, 192, 1)',
+                'rgba(255, 206, 86, 1)',
+                'rgba(153, 102, 255, 1)'
+            ],
+            borderWidth: 1
+        }]
+    };
+
+    // Konfigurasi dan pembuatan grafik bar
+    const skillsChart = new Chart(ctx, {
+        type: 'bar',
+        data: skillsData,
+        options: {
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 100
+                }
+            },
+            plugins: {
+                legend: {
+                    display: false // Sembunyikan legenda agar lebih simpel
+                }
+            },
+            responsive: true
+        }
+    });
+});
+</script>
 
 </body>
 </html>
